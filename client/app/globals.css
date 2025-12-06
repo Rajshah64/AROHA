@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 31, 41, 55;
+  --background-start-rgb: 250, 248, 240;
+  --background-end-rgb: 245, 242, 235;
+}
+
+.dark {
+  --foreground-rgb: 241, 245, 249;
+  --background-start-rgb: 15, 23, 42;
+  --background-end-rgb: 30, 41, 59;
+}
+
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(to bottom right, rgb(var(--background-start-rgb)), rgb(var(--background-end-rgb)));
+  min-height: 100vh;
+}
+
+/* Dashboard specific overrides - remove body background */
+body:has([data-dashboard]) {
+  background: transparent !important;
+}
+
+/* Dashboard specific overrides */
+body:has([data-dashboard]) {
+  background: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Smooth theme transitions */
+html,
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
